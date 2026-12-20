@@ -28,7 +28,8 @@ The checker accepts a small subset of [pip requirements files](https://pip.pypa.
   Each digest must have 64 lowercase hexadecimal digits.
 - Use printable ASCII and spaces. A space followed by a backslash at the end
   of a line continues an entry between tokens. Blank lines and full-line
-  comments are allowed between entries.
+  comments are allowed between entries. Omit encoding declarations from
+  all comments, regardless of line endings.
 - Ranges, wildcards, extras, environment markers, editable installs, URLs,
   local paths, includes and index options are outside this format.
 

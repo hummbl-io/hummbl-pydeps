@@ -31,7 +31,9 @@ def check_pins(text: str) -> int:
         if not line or line.startswith("#"):
             if pending or line.endswith("\\"):
                 raise InvalidPins(f"line {number}: invalid continuation")
-            if number <= 2 and re.search(r"coding[:=]", line):
+            # Newline normalization can change which comments a decoder sees
+            # first. Keep encoding declarations out of the entire file.
+            if re.search(r"coding[:=]", line):
                 raise InvalidPins(
                     f"line {number}: encoding declarations are unsupported"
                 )

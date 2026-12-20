@@ -109,6 +109,15 @@ class TestCheckPins(unittest.TestCase):
         ):
             self.invoke(1, text)
 
+    def test_encoding_declarations_are_rejected_on_any_comment_line(self):
+        for newline in ("\n", "\r", "\r\n"):
+            with self.subTest(newline=newline):
+                comments = ["# review", "# target"]
+                self.invoke(0, newline.join([*comments, "# reviewed", VALID]))
+                for declaration in ("# coding: ascii", "# -*- coding=ascii -*-"):
+                    text = newline.join([*comments, declaration, VALID])
+                    self.assertIn("line 3: encoding declarations", self.invoke(1, text))
+
     def test_missing_file_and_directory(self):
         self.invoke(2)
         self.path.mkdir()

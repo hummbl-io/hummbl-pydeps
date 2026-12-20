@@ -63,6 +63,10 @@ details and raw logs out of public review.
 
 ## Tests
 
+Pull requests and pushes to `main` run the checker tests on Linux with Python
+3.11 through 3.14. The tests use synthetic pin files. Review proposed files
+and verify wheel contents separately as described above.
+
 Run the offline tests from the repository root.
 
 ```sh

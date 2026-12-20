@@ -45,7 +45,15 @@ class TestCheckPins(unittest.TestCase):
     def test_multiline_hashes(self):
         result = self.invoke(0, f"example==1 \\\n    {DIGEST} \\\n    {OTHER}")
         self.assertIn("1 project", result)
-        self.assertIn("Artifact contents were not checked", result)
+        self.assertTrue(
+            result.startswith("Format only. Artifact contents were not checked.")
+        )
+
+    def test_inline_encoding_comment_is_not_a_hash(self):
+        for suffix in ("# coding: ascii", "# -*- coding=ascii -*-"):
+            with self.subTest(suffix=suffix):
+                result = self.invoke(1, f"{VALID} {suffix}")
+                self.assertIn("line 1: expected only SHA-256 hash options", result)
 
     def test_empty_sets(self):
         for text in ("", "  \n# empty\n"):

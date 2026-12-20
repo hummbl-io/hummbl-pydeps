@@ -88,7 +88,8 @@ def main() -> int:
         print("Could not read the pin file.", file=sys.stderr)
         return 2
     print(
-        f"Pin format passed for {count} project(s). Artifact contents were not checked."
+        "Format only. Artifact contents were not checked. "
+        f"Found {count} project(s) with valid pin syntax."
     )
     return 0
 
